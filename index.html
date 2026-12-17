@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Public Fast-Charging Access in Hudson County, New Jersey
+  </title>
+  <style>
+   * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #fafaf7; color: #203343;
+      font: 17px/1.6 system-ui, sans-serif;
+    }
+    header, main, footer { width: min(940px, 92%); margin: auto; }
+    header { padding: 3rem 0 1.5rem; border-bottom: 3px solid #2171b5; }
+    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.2; }
+    h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); margin: .4rem 0 .7rem; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-top: 0; }
+    h3 { font-size: 1.35rem; margin-top: 1.7rem; }
+    .byline, figcaption, .note, footer { color: #4c616b; font-size: .92rem; }
+    .subtitle { font: 1.3rem/1.45 Georgia, serif; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: 1.2rem; }
+    a { color: #155b89; text-underline-offset: .17em; }
+    section { padding: 2.2rem 0; border-bottom: 1px solid #cad5d8; }
+    p { max-width: 78ch; }
+    figure { margin: 1.3rem 0 0; }
+    .map-frame { display: block; background: white; border: 1px solid #cbd5d8; }
+    .map-frame img { display: block; max-width: 100%; max-height: 760px;
+                     width: auto; height: auto; margin: auto; }
+    figcaption { margin-top: .55rem; }
+    iframe { width: 100%; height: 660px; border: 1px solid #bccbd0; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem;
+            font-variant-numeric: tabular-nums; }
+    th, td { padding: .6rem .7rem; border-bottom: 1px solid #cad5d8; }
+    th { background: #e9f1f5; }
+    th, td { text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    .finding { background: #e9f1f5; padding: 1rem 1.25rem; border-left: 4px solid #2171b5; }
+    footer { padding: 1rem 0 2rem; }
+    @media (max-width: 600px) {
+      header { padding-top: 1.5rem; }
+      th, td { padding: .45rem .3rem; }
+      table { font-size: .85rem; }
+      iframe { height: 600px; }
+    }
+   header, main, footer { width: min(1080px, 92%); }
+    h1 { max-width: 23ch; }
+    .finding { max-width: 85ch; }
+    .map-section { display: grid; grid-template-columns: 1fr 1.15fr;
+                   gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+    .map-section figure { margin: 0; }
+    .map-frame img { max-height: 720px; }
+    table { max-width: 900px; }
+    tbody th { background: transparent; font-weight: 500; }
+    nav a:focus-visible, a:focus-visible { outline: 3px solid #2171b5; outline-offset: 3px; }
+    @media(max-width: 760px) {
+      .map-section { display: block; }
+      .map-section figure { margin-top: 1rem; }
+      .map-frame img { max-height: none; }
+    }
+   details { margin-top: 1.2rem; padding: .85rem 1rem; border: 1px solid #cad5d8; }
+    summary { cursor: pointer; font-weight: 600; color: #155b89; }
+    dt { font-weight: 650; margin-top: 1rem; }
+    dd { margin: .25rem 0 1rem; max-width: 80ch; }
+  </style>
+ </head>
+ <body>
+  <header>
+   <div class="byline">
+    Xu Zhang · GIS 595, Command-Line GIS · Fall 2026
+   </div>
+   <h1>
+    Public Fast-Charging Access in Hudson County, New Jersey
+   </h1>
+   <p class="subtitle">
+    How do driving and walking choices vary across communities
+  with different housing characteristics?
+   </p>
+   <p class="finding">
+    Drivers who live in detached houses may be able to charge where they park overnight. Residents of multifamily buildings often share a parking lot or park on the street, which can make it harder to install a home charger. They may therefore rely more on public charging. In Hudson County, what fast-charging choices are available to residents of these neighborhoods, both close to home and within a short drive?
+   </p>
+   <nav aria-label="Project sections">
+    <a href="#housing">
+     Housing
+    </a>
+    <a href="#screening">
+     Screening
+    </a>
+    <a href="#profile">
+     Community profile
+    </a>
+    <a href="#explore">
+     Interactive map
+    </a>
+    <a href="#communities">
+     Comparisons
+    </a>
+    <a href="#methods">
+     Methods
+    </a>
+    <a href="#conclusion">
+     Conclusion
+    </a>
+   </nav>
+  </header>
+  <main>
+   <!-- Start section: housing -->
+   <section class="map-section" id="housing">
+    <div class="map-text">
+     <h2>
+      Where do more residents live in multifamily buildings?
+     </h2>
+     <p>
+      Figure 1 maps the share of people in occupied housing who live in buildings with five or more units. Several of the darkest blue tracts follow the Hudson River through eastern Jersey City, Hoboken, Weehawken and West New York. In these tracts, more than 64% of residents in occupied housing live in buildings of this size. Lighter shades prevail across much of Kearny and southern Bayonne. The dark tract in western Secaucus shows that high shares also occur inland.
+     </p>
+     <p>
+      The hatching marks 21 tracts where the coefficient of variation (CV) is at least 40%. Examples appear in parts of Secaucus, southwestern Jersey City and at the southern tip of Bayonne. Here the sampling error is large relative to the estimated share, so a small difference in shade between neighbors deserves caution. Gray has a separate meaning: Tract 9801 had a zero ACS housing-population denominator, so its share could not be estimated.
+     </p>
+    </div>
+    <figure>
+     <a class="map-frame" href="hudson_multifamily_housing_cv.png">
+      <img alt="Hudson County tracts shaded by the share of
+        people living in buildings with five or more units. Hatching identifies
+        estimates with higher uncertainty." height="2190" src="hudson_multifamily_housing_cv.png" width="1677"/>
+     </a>
+     <figcaption>
+      Figure 1. Residents in buildings with five or more units, by tract. Blue shades show Hudson County quartiles. Source: 2020–2024 ACS. Select the map to enlarge it.
+     </figcaption>
+    </figure>
+   </section>
+   <!-- Start section: screening -->
+   <section class="map-section" id="screening">
+    <div class="map-text">
+     <h2>
+      Where do high multifamily shares coincide with fewer driving choices?
+     </h2>
+     <p>
+      A tract qualified if its multifamily share was in Hudson County’s highest
+    quartile and its population-weighted number of fast-charging locations within
+    a 15-minute drive was in the lowest quartile. The approximate cutoffs were
+    64.15% and 40.92 locations. The screen used unrounded values.
+     </p>
+     <p>
+      <strong>
+       22 of 46
+      </strong>
+      high-multifamily tracts met both conditions.
+    Their
+      <strong>
+       99,305 residents
+      </strong>
+      represented 50.2% of the population
+    in the highest multifamily quartile.
+     </p>
+     <p>
+      Figure 2 shows candidate tracts in Hoboken and eastern Jersey City, with others farther north and inland in Secaucus. In Hoboken, orange and purple tracts sit side by side. Both meet the housing and driving criteria, yet only the purple tracts have residents within a five-minute walk of at least two sites. Even among the five purple tracts, that share ranges from 0.48% in Tract 76.02 to 71.87% in Tract 193.
+     </p>
+    </div>
+    <figure>
+     <a class="map-frame" href="hudson_dcfc_access_screen.png">
+      <img alt="Map of 22 candidate communities. Orange marks
+        17 tracts where no resident could walk to two sites; purple marks five
+        tracts where some residents could." height="2175" src="hudson_dcfc_access_screen.png" width="1377"/>
+     </a>
+     <figcaption>
+      Figure 2. Orange identifies 17 candidate tracts (70,437 residents) where nobody could walk to two sites in five minutes. Some residents may have had one site nearby. Purple identifies five candidate tracts (28,868 total residents) where at least some residents could walk to two sites.
+     </figcaption>
+    </figure>
+   </section>
+   <!-- Start section: profile -->
+   <section id="profile">
+    <h2>
+     Who lives in the 22 candidate communities?
+    </h2>
+    <p>
+     Candidate communities had a higher typical tract income. Taking the median of the tract-level household income estimates gave
+     <strong>
+      $163,096
+     </strong>
+     among the candidates and
+     <strong>
+      $78,047
+     </strong>
+     among the other assessed tracts. In Hudson County, the combination of multifamily housing and fewer driving choices also occurs in relatively affluent communities.
+    </p>
+    <div class="table-wrap">
+     <table class="dataframe results-table">
+      <thead>
+       <tr style="text-align: left;">
+        <th scope="col">
+         Community characteristic
+        </th>
+        <th scope="col">
+         Candidate tracts (22)
+        </th>
+        <th scope="col">
+         Other assessed tracts (160)
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <th scope="row">
+         Median of tract median household incomes (2024 dollars)
+        </th>
+        <td>
+         $163,096
+        </td>
+        <td>
+         $78,047
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Hispanic or Latino, any race
+        </th>
+        <td>
+         16.7%
+        </td>
+        <td>
+         44.4%
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Non-Hispanic White alone
+        </th>
+        <td>
+         45.8%
+        </td>
+        <td>
+         24.5%
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Non-Hispanic Black alone
+        </th>
+        <td>
+         4.2%
+        </td>
+        <td>
+         11.7%
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Non-Hispanic Asian alone
+        </th>
+        <td>
+         28.7%
+        </td>
+        <td>
+         14.9%
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Remaining non-Hispanic groups, including multiracial
+        </th>
+        <td>
+         4.6%
+        </td>
+        <td>
+         4.5%
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="note">
+     Source: 2020–2024 ACS five-year estimates. Income summaries
+    include all 22 candidate tracts and 157 of 160 other assessed tracts. Each tract
+    contributes one income estimate. Race and ethnicity percentages include all
+    182 assessed tracts and use pooled ACS resident counts within each group.
+    Tract 9801 had no usable housing share and was outside the comparison.
+    </p>
+    <p>
+     Non-Hispanic Asian residents accounted for a larger share of the population in candidate tracts (28.7% versus 14.9%), as did non-Hispanic White residents (45.8% versus 24.5%). Hispanic or Latino residents accounted for a smaller share (16.7% versus 44.4%). These are neighborhood-level comparisons. Individual residents’ access by race or ethnicity was outside the scope of the analysis.
+    </p>
+   </section>
+   <!-- Start section: explore -->
+   <section id="explore">
+    <h2>
+     Explore the tract results
+    </h2>
+    <p>
+     Try comparing Tracts 193 and 76.02. Hover to identify a tract, then click or tap for its housing share, estimate precision, driving choices and walking proximity. Use the layer menu to see individual walking areas, the 15-minute driving area for all Hudson stations, or the driving area for the example station in Jersey City.
+    </p>
+    <p>
+     <a href="hudson_dcfc_community_access.html" rel="noopener" target="_blank">
+      Open the map in a new tab ↗
+     </a>
+    </p>
+    <iframe loading="lazy" src="hudson_dcfc_community_access.html" title="Interactive map of public fast-charging access in Hudson County">
+    </iframe>
+    <p class="note">
+     Basemap: Esri WorldTopoMap.
+     The driving overlay shows routes to stations inside Hudson
+    County. The tract driving averages also include reachable stations in neighboring
+    New Jersey counties. Transparent walking areas can overlap. Road-band widths
+    help display the network; resident percentages were calculated from block origins.
+    </p>
+    <p>
+     Countywide, the average resident could reach 46.13 fast-charging locations by car, including sites across county lines, and every populated block had at least one driving option. Within a five-minute walk, 94.73% of residents had no site, 1.77% had one, and 3.51% had two or more.
+    </p>
+   </section>
+   <!-- Start section: communities -->
+   <section id="communities">
+    <h2>
+     Does the driving gap persist when housing is measured differently?
+    </h2>
+    <p>
+     The first comparison ranks tracts by the share of people living in buildings with five or more units. The second ranks them by the share of occupied homes that are rented. Each ranking uses county-specific tract quartiles. Group averages weight residents by block population.
+    </p>
+    <p>
+     Residents in the highest multifamily quartile could reach 43.07 locations by car, on average, compared with 48.61 in the lowest quartile—a gap of 5.54 locations. Walking proximity ran in the opposite direction: 11.15% in the highest group lived within a five-minute walk of two or more sites, compared with 0.00% in the lowest.
+    </p>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th scope="col">
+         Housing measure and outcome
+        </th>
+        <th scope="col">
+         Lowest quartile
+        </th>
+        <th scope="col">
+         Highest quartile
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <th scope="row">
+         Multifamily share · mean sites within a 15-minute drive
+        </th>
+        <td>
+         48.61
+        </td>
+        <td>
+         43.07
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Multifamily share · residents within a five-minute walk of 2+ sites
+        </th>
+        <td>
+         0.00%
+        </td>
+        <td>
+         11.15%
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Renter share · mean sites within a 15-minute drive
+        </th>
+        <td>
+         46.54
+        </td>
+        <td>
+         46.42
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Renter share · residents within a five-minute walk of 2+ sites
+        </th>
+        <td>
+         1.86%
+        </td>
+        <td>
+         5.81%
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <p>
+     The multifamily driving gap remained about 4.97 locations when the analysis
+    retained only tracts with CVs below 40% and kept the original quartile cutoffs.
+    With renter share as the grouping variable, the gap was only 0.12 locations.
+    Walking proximity was higher in the highest quartile under both definitions.
+    </p>
+    <h3>
+     How do vehicle registrations compare with the screen?
+    </h3>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th scope="col">
+         ZIP / reported city
+        </th>
+        <th scope="col">
+         Personal BEVs
+        </th>
+        <th scope="col">
+         Hudson residents living in candidate tracts (%)
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <th scope="row">
+         07030 · Hoboken
+        </th>
+        <td>
+         682
+        </td>
+        <td>
+         71.7%
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         07302 · Jersey City
+        </th>
+        <td>
+         1,329
+        </td>
+        <td>
+         44.1%
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         07002 · Bayonne
+        </th>
+        <td>
+         1,003
+        </td>
+        <td>
+         0.0%
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="note">
+     For each row, the denominator is all Hudson residents in the corresponding Census ZIP Code Tabulation Area (ZCTA). Registrations are reported by postal ZIP.
+    </p>
+    <p>
+     Bayonne’s 07002 had more than a thousand personal battery-electric vehicles,
+    yet none of its Hudson residents lived in a candidate tract. Registrations
+    describe vehicle ownership at the ZIP level and cannot locate individual
+    vehicles within census tracts.
+    </p>
+   </section>
+   <!-- Start section: methods -->
+   <section id="methods">
+    <h2>
+     How to read the results
+    </h2>
+    <p>
+     Each populated census block represents a starting point. The driving result counts distinct public fast-charging locations within 15 modeled minutes. The walking result gives the share of residents with two or more sites within 500 meters along the walking network, including the connections at both ends. Each block contributes in proportion to its 2020 population.
+    </p>
+    <p>
+     The maps describe potential access. Housing type gives a clue to home-charging constraints, but the study did not observe home chargers, charging demand or actual trips. Driving times exclude live traffic, queues and parking, and destinations are limited to New Jersey. The findings describe differences among communities and cannot explain why stations were built where they are.
+    </p>
+    <details>
+     <summary>
+      Data sources and processing notes
+     </summary>
+     <dl>
+      <dt>
+       Charging locations
+      </dt>
+      <dd>
+       The U.S. Department of Energy’s AFDC station CSV contained 2,066 public, operating electric-station records in New Jersey. Filtering to sites with a DC fast port gave 407 unique station IDs, each with a distinct coordinate pair. A county-boundary selection found 25 in Hudson. The course copy was downloaded October 27, 2026. The latest station update in the CSV was October 1, 2026. The original export date is undocumented.
+       <a href="https://afdc.energy.gov/stations/">
+        AFDC station data
+       </a>
+      </dd>
+      <dt>
+       Population and housing
+      </dt>
+      <dd>
+       U.S. Census Bureau 2024 TIGER/Line shapefiles supplied 2020 block populations, boundaries and internal points. Of 4,119 Hudson blocks, 3,124 were populated, representing 724,854 people in 183 tracts. Blocks were dissolved by tract GEOID and joined to 2020–2024 ACS five-year API tables. B25033 combines owners and renters living in buildings with five or more units and divides by people in occupied housing. DP04 measures renter share among occupied units. B19013 and B03002 supply income and race/ethnicity estimates. Housing CVs use the estimated standard error from the 90% margin of error. Of 183 tracts, 161 had CVs below 40%, 21 met or exceeded 40%, and one lacked a housing share.
+       <a href="https://www2.census.gov/geo/tiger/TIGER2024/TABBLOCK20/tl_2024_34_tabblock20.zip">
+        NJ block boundaries
+       </a>
+       ·
+       <a href="https://api.census.gov/data/2024/acs/acs5/groups/B25033.html">
+        ACS housing table
+       </a>
+      </dd>
+      <dt>
+       Travel networks
+      </dt>
+      <dd>
+       OpenStreetMap contributors supplied the street network in Geofabrik’s November 1, 2026 New Jersey PBF extract. Separate directed networks measured travel from block origins to stations. The driving network matched 205 candidate sites. Of 34 walking candidates, one was 752.8 m from its nearest walking node, beyond the entire walking budget. In total, 22 sites served at least one populated Hudson block on foot.
+       <a href="https://download.geofabrik.de/north-america/us/new-jersey.html">
+        New Jersey extract
+       </a>
+       ·
+       <a href="https://www.openstreetmap.org/copyright">
+        OpenStreetMap attribution
+       </a>
+      </dd>
+      <dt>
+       Vehicle registrations
+      </dt>
+      <dd>
+       The New Jersey Department of Environmental Protection’s December 31, 2025 report recorded 9,914 personal BEVs and 403 fleet BEVs in Hudson. Personal totals were checked against the original Excel workbook. The Census block-to-ZCTA text crosswalk assigned every populated Hudson block to a ZCTA. Sixteen of 18 reported ZIPs matched, covering 9,907 personal BEVs. The other two ZIPs accounted for seven.
+       <a href="https://dep.nj.gov/drivegreen/nj-ev-data/">
+        NJDEP registration reports
+       </a>
+      </dd>
+     </dl>
+    </details>
+   </section>
+   <section id="conclusion">
+    <h2>
+     Conclusion
+    </h2>
+    <p>
+     In Hudson County, the driving gap depended on how we measured housing. Residents of tracts in the highest quartile for the share of people living in buildings with five or more units could reach 5.54 fewer fast-charging locations within a 15-minute drive, on average, than residents in the lowest quartile (43.07 versus 48.61). The gap was still about 4.97 locations after excluding less precise housing estimates (CV ≥ 40%) and keeping the original quartile cutoffs. When tracts were ranked by the share of occupied homes that were rented, the driving averages were nearly identical (46.42 versus 46.54).
+    </p>
+    <p>
+     Walking proximity showed a more consistent pattern. The share of residents with at least two fast-charging locations within a five-minute walk was higher in the top quartile under both measures: 11.15% versus 0.00% for multifamily housing, and 5.81% versus 1.86% for renter share. Even so, only 3.51% of Hudson residents countywide had two locations that close to home.
+    </p>
+    <p>
+     The screen identified 22 tracts, home to 99,305 residents, where high multifamily housing shares coincided with relatively few driving choices. In 17 of those tracts, nobody lived within a five-minute walk of two locations. These communities offer a starting point for checking whether residents can charge where they park and whether nearby public stations meet their needs.
+    </p>
+   </section>
+  </main>
+  <footer>
+   Xu Zhang · GIS 595 · Fall 2026
+   <p>
+    <strong>
+     AI assistance.
+    </strong>
+    I used ChatGPT to help write and troubleshoot Python code for the spatial analysis and to organize and format the results, maps, and tables for this website.
+   </p>
+  </footer>
+ </body>
+</html>
